@@ -9,6 +9,7 @@ import {
   Users,
   BarChart3,
   Settings,
+  Layers,
 } from "lucide-react";
 import {
   Sidebar,
@@ -26,20 +27,48 @@ import {
 import { logoutAction } from "@/features/auth/actions";
 import { Button } from "@/components/ui/button";
 
-const navItems = [
-  { title: "Overview", href: "/", icon: LayoutDashboard },
-  { title: "Orders", href: "/orders", icon: ShoppingCart },
-  { title: "Products", href: "/products", icon: Package },
-  { title: "Customers", href: "/customers", icon: Users },
-  { title: "Analytics", href: "/analytics", icon: BarChart3 },
-];
-
-const bottomItems = [
-  { title: "Settings", href: "/settings", icon: Settings },
+const navGroups = [
+  {
+    label: null,
+    items: [
+      { title: "Overview", href: "/", icon: LayoutDashboard },
+    ],
+  },
+  {
+    label: "Catalog",
+    items: [
+      { title: "Collections", href: "/collections", icon: Layers },
+      { title: "Products",    href: "/products",    icon: Package },
+    ],
+  },
+  {
+    label: "Sales",
+    items: [
+      { title: "Orders",    href: "/orders",    icon: ShoppingCart },
+      { title: "Customers", href: "/customers", icon: Users },
+    ],
+  },
+  {
+    label: "Insights",
+    items: [
+      { title: "Analytics", href: "/analytics", icon: BarChart3 },
+    ],
+  },
+  {
+    label: "System",
+    items: [
+      { title: "Settings", href: "/settings", icon: Settings },
+    ],
+  },
 ];
 
 export function AppSidebar() {
   const pathname = usePathname();
+
+  function isActive(href: string) {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(href + "/");
+  }
 
   return (
     <Sidebar>
@@ -48,54 +77,41 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Main</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {navItems.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname === item.href}
-                    tooltip={item.title}
-                  >
-                    <Link href={item.href}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>System</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {bottomItems.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname === item.href}
-                    tooltip={item.title}
-                  >
-                    <Link href={item.href}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {navGroups.map((group, i) => (
+          <SidebarGroup key={i}>
+            {group.label && (
+              <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            )}
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map((item) => (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive(item.href)}
+                      tooltip={item.title}
+                    >
+                      <Link href={item.href}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
 
       <SidebarFooter className="border-t p-3">
         <form action={logoutAction}>
-          <Button variant="ghost" size="sm" className="w-full justify-start" type="submit">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="w-full justify-start"
+            type="submit"
+          >
             Sign out
           </Button>
         </form>
