@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
-import type { Cart } from "../types";
+import type { Cart } from "@/features/store/cart/types";
 
 type Props = {
   cart: Cart;

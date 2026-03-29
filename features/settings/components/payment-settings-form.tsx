@@ -65,8 +65,8 @@ export function PaymentSettingsForm({ settings }: Props) {
       const secret  = (formData.get("stripe_secret_key") as string).trim();
       const webhook = (formData.get("stripe_webhook_secret") as string).trim();
 
-      if (!pub || !secret || !webhook) {
-        toast.error("All three API keys are required when payments are enabled.");
+      if (!pub || !secret) {
+        toast.error("Publishable key and secret key are required when payments are enabled.");
         return;
       }
     }
@@ -150,7 +150,7 @@ export function PaymentSettingsForm({ settings }: Props) {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="stripe_webhook_secret">Webhook signing secret</Label>
+              <Label htmlFor="stripe_webhook_secret">Webhook signing secret <span className="text-muted-foreground font-normal">(optional)</span></Label>
               <SecretInput
                 name="stripe_webhook_secret"
                 defaultValue={settings.stripe_webhook_secret}
