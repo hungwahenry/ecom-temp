@@ -61,7 +61,7 @@ export function CollectionForm({ collection }: Props) {
     }
 
     toast.success(isEditing ? "Collection updated" : "Collection created");
-    router.push("/collections");
+    router.push("/backstage/collections");
     router.refresh();
   }
 
@@ -171,7 +171,7 @@ export function CollectionForm({ collection }: Props) {
         <Button
           type="button"
           variant="ghost"
-          onClick={() => router.push("/collections")}
+          onClick={() => router.push("/backstage/collections")}
         >
           Cancel
         </Button>

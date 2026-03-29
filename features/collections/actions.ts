@@ -32,7 +32,7 @@ export async function createCollectionAction(
     description: parsed.data.description ?? null,
     image_path:  parsed.data.image_path  ?? null,
   });
-  if (result.success) revalidatePath("/collections");
+  if (result.success) revalidatePath("/backstage/collections");
   return result;
 }
 
@@ -59,7 +59,7 @@ export async function updateCollectionAction(
     description: parsed.data.description ?? null,
     image_path:  parsed.data.image_path  ?? null,
   });
-  if (result.success) revalidatePath("/collections");
+  if (result.success) revalidatePath("/backstage/collections");
   return result;
 }
 
@@ -70,6 +70,6 @@ export async function deleteCollectionAction(
   if (imagePath) await deleteCollectionImage(imagePath);
 
   const result = await deleteCollection(id);
-  if (result.success) revalidatePath("/collections");
+  if (result.success) revalidatePath("/backstage/collections");
   return result;
 }

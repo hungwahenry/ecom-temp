@@ -10,19 +10,19 @@ type RouteConfig = {
 };
 
 const routes: RouteConfig[] = [
-  { match: (p) => p === "/",                              label: "Overview" },
-  { match: (p) => p === "/collections",                  label: "Collections" },
-  { match: (p) => p === "/collections/new",              label: "New Collection" },
-  { match: (p) => /^\/collections\/[^/]+\/edit$/.test(p), label: "Edit Collection" },
-  { match: (p) => p === "/products",                     label: "Products" },
-  { match: (p) => p === "/products/new",                 label: "New Product" },
-  { match: (p) => /^\/products\/[^/]+\/edit$/.test(p),  label: "Edit Product" },
-  { match: (p) => p === "/orders",                       label: "Orders" },
-  { match: (p) => /^\/orders\/[^/]+$/.test(p),          label: "Order Details" },
-  { match: (p) => p === "/customers",                    label: "Customers" },
-  { match: (p) => /^\/customers\/[^/]+$/.test(p),       label: "Customer Details" },
-  { match: (p) => p === "/analytics",                    label: "Analytics" },
-  { match: (p) => p === "/settings",                     label: "Settings" },
+  { match: (p) => p === "/backstage",                                    label: "Overview" },
+  { match: (p) => p === "/backstage/collections",                        label: "Collections" },
+  { match: (p) => p === "/backstage/collections/new",                    label: "New Collection" },
+  { match: (p) => /^\/backstage\/collections\/[^/]+\/edit$/.test(p),    label: "Edit Collection" },
+  { match: (p) => p === "/backstage/products",                           label: "Products" },
+  { match: (p) => p === "/backstage/products/new",                       label: "New Product" },
+  { match: (p) => /^\/backstage\/products\/[^/]+\/edit$/.test(p),       label: "Edit Product" },
+  { match: (p) => p === "/backstage/orders",                             label: "Orders" },
+  { match: (p) => /^\/backstage\/orders\/[^/]+$/.test(p),               label: "Order Details" },
+  { match: (p) => p === "/backstage/customers",                          label: "Customers" },
+  { match: (p) => /^\/backstage\/customers\/[^/]+$/.test(p),            label: "Customer Details" },
+  { match: (p) => p === "/backstage/analytics",                          label: "Analytics" },
+  { match: (p) => p.startsWith("/backstage/settings"),                   label: "Settings" },
 ];
 
 export function DashboardHeader() {

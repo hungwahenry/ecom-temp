@@ -31,33 +31,33 @@ const navGroups = [
   {
     label: null,
     items: [
-      { title: "Overview", href: "/", icon: LayoutDashboard },
+      { title: "Overview", href: "/backstage", icon: LayoutDashboard },
     ],
   },
   {
     label: "Catalog",
     items: [
-      { title: "Collections", href: "/collections", icon: Layers },
-      { title: "Products",    href: "/products",    icon: Package },
+      { title: "Collections", href: "/backstage/collections", icon: Layers },
+      { title: "Products",    href: "/backstage/products",    icon: Package },
     ],
   },
   {
     label: "Sales",
     items: [
-      { title: "Orders",    href: "/orders",    icon: ShoppingCart },
-      { title: "Customers", href: "/customers", icon: Users },
+      { title: "Orders",    href: "/backstage/orders",    icon: ShoppingCart },
+      { title: "Customers", href: "/backstage/customers", icon: Users },
     ],
   },
   {
     label: "Insights",
     items: [
-      { title: "Analytics", href: "/analytics", icon: BarChart3 },
+      { title: "Analytics", href: "/backstage/analytics", icon: BarChart3 },
     ],
   },
   {
     label: "System",
     items: [
-      { title: "Settings", href: "/settings", icon: Settings },
+      { title: "Settings", href: "/backstage/settings", icon: Settings },
     ],
   },
 ];
@@ -66,7 +66,7 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   function isActive(href: string) {
-    if (href === "/") return pathname === "/";
+    if (href === "/backstage") return pathname === "/backstage";
     return pathname === href || pathname.startsWith(href + "/");
   }
 
@@ -79,18 +79,12 @@ export function AppSidebar() {
       <SidebarContent>
         {navGroups.map((group, i) => (
           <SidebarGroup key={i}>
-            {group.label && (
-              <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
-            )}
+            {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
             <SidebarGroupContent>
               <SidebarMenu>
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={isActive(item.href)}
-                      tooltip={item.title}
-                    >
+                    <SidebarMenuButton asChild isActive={isActive(item.href)} tooltip={item.title}>
                       <Link href={item.href}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -106,12 +100,7 @@ export function AppSidebar() {
 
       <SidebarFooter className="border-t p-3">
         <form action={logoutAction}>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start"
-            type="submit"
-          >
+          <Button variant="ghost" size="sm" className="w-full justify-start" type="submit">
             Sign out
           </Button>
         </form>

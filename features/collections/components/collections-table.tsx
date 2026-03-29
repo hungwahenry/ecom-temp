@@ -78,7 +78,7 @@ export function CollectionsTable({ collections }: Props) {
                     className="h-8 w-8"
                     asChild
                   >
-                    <Link href={`/collections/${collection.id}/edit`}>
+                    <Link href={`/backstage/collections/${collection.id}/edit`}>
                       <Pencil className="h-4 w-4" />
                     </Link>
                   </Button>

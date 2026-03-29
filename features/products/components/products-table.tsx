@@ -91,7 +91,7 @@ export function ProductsTable({ products }: Props) {
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end gap-1">
                     <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
-                      <Link href={`/products/${product.id}/edit`}>
+                      <Link href={`/backstage/products/${product.id}/edit`}>
                         <Pencil className="h-4 w-4" />
                       </Link>
                     </Button>
