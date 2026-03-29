@@ -132,3 +132,13 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+/* ── Dynamic font switching (controlled via Settings → Theme) ─
+   Each class overrides --font-sans on <html>. The corresponding
+   font variable (--font-inter, --font-geist, …) is injected by
+   next/font via the variable class in the root layout.          */
+.theme-font-inter    { --font-sans: var(--font-inter);    }
+.theme-font-geist    { --font-sans: var(--font-geist);    }
+.theme-font-manrope  { --font-sans: var(--font-manrope);  }
+.theme-font-outfit   { --font-sans: var(--font-outfit);   }
+.theme-font-playfair { --font-sans: var(--font-playfair); }

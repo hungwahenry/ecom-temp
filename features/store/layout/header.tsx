@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { getCartItemCount, getOrCreateCart } from "@/features/store/cart/service";
+import { getSettings } from "@/features/settings/service";
 import { StoreHeaderClient } from "./header-client";
 
 async function getCartCount(): Promise<number> {
@@ -23,6 +24,23 @@ async function getCartCount(): Promise<number> {
 }
 
 export async function StoreHeader() {
-  const cartCount = await getCartCount();
-  return <StoreHeaderClient cartCount={cartCount} />;
+  const [cartCount, settingsResult] = await Promise.all([
+    getCartCount(),
+    getSettings(["store_name", "brand_logo_path"]),
+  ]);
+
+  const storeName = settingsResult.success
+    ? (settingsResult.data.store_name ?? "My Store")
+    : "My Store";
+  const logoPath = settingsResult.success
+    ? (settingsResult.data.brand_logo_path ?? null)
+    : null;
+
+  return (
+    <StoreHeaderClient
+      cartCount={cartCount}
+      storeName={storeName}
+      logoPath={logoPath}
+    />
+  );
 }

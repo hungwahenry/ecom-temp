@@ -1,31 +1,45 @@
-export function HomeCTA() {
+import type { HomeCtaContent } from "@/features/settings/types";
+
+export function HomeCTA({ content }: { content: HomeCtaContent }) {
   return (
-    <section className="relative overflow-hidden bg-zinc-950 px-4 py-32 text-white">
-      <div className="pointer-events-none absolute inset-0 select-none overflow-hidden">
-        <span className="absolute -right-8 top-1/2 -translate-y-1/2 text-[18vw] font-black uppercase leading-none tracking-tighter text-white/[0.03]">
-          DROP
+    <section className="relative overflow-hidden bg-zinc-950 py-32 text-white">
+      {content.bgText && (
+        <span className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 select-none text-[16vw] font-black uppercase leading-none tracking-tighter text-white/[0.03]">
+          {content.bgText}
         </span>
-      </div>
-      <div className="relative mx-auto max-w-2xl text-center">
-        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/40">
-          Don&apos;t Miss Out
-        </p>
+      )}
+
+      <div className="relative mx-auto max-w-2xl px-6 text-center">
+        {content.label && (
+          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">
+            {content.label}
+          </p>
+        )}
+
         <h2 className="text-[clamp(2.5rem,7vw,5rem)] font-black uppercase leading-none tracking-tighter">
-          Next Drop
-          <br />
-          <span className="text-white/30">Coming Soon</span>
+          {content.heading}
+          {content.subheading && (
+            <>
+              <br />
+              <span className="text-white/25">{content.subheading}</span>
+            </>
+          )}
         </h2>
-        <p className="mx-auto mt-6 max-w-sm text-white/50">
-          Limited quantities. Sign up to get early access to our next exclusive release.
-        </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+
+        {content.body && (
+          <p className="mx-auto mt-6 max-w-sm text-sm leading-relaxed text-white/40">
+            {content.body}
+          </p>
+        )}
+
+        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <input
             type="email"
-            placeholder="YOUR@EMAIL.COM"
-            className="border border-white/20 bg-transparent px-6 py-3 text-sm font-medium uppercase tracking-widest text-white placeholder:text-white/30 focus:border-white focus:outline-none sm:w-72"
+            placeholder="your@email.com"
+            className="w-full rounded-lg border border-white/20 bg-transparent px-6 py-3.5 text-sm text-white placeholder:text-white/25 focus:border-white/50 focus:outline-none sm:w-72"
           />
-          <button className="bg-white px-8 py-3 text-sm font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-90">
-            Notify Me
+          <button className="w-full rounded-lg bg-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-80 sm:w-auto">
+            {content.buttonText || "Notify Me"}
           </button>
         </div>
       </div>

@@ -1,46 +1,78 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { getImageUrl } from "@/features/products/utils";
+import type { HomeHeroContent } from "@/features/settings/types";
 
-export function HomeHero() {
+export function HomeHero({ content }: { content: HomeHeroContent }) {
+  const words  = content.heading.trim().split(" ");
+  const main   = words.length > 1 ? words.slice(0, -1).join(" ") : content.heading;
+  const accent = words.length > 1 ? words[words.length - 1] : null;
+
   return (
-    <section className="relative flex min-h-[92vh] flex-col items-center justify-center overflow-hidden bg-black px-4 text-white">
-      <div className="pointer-events-none absolute inset-0 select-none overflow-hidden">
-        <span className="absolute -left-8 top-1/2 -translate-y-1/2 text-[22vw] font-black uppercase leading-none tracking-tighter text-white/[0.03]">
-          STYLE
+    <section className="relative -mt-16 flex min-h-screen flex-col items-center justify-center overflow-hidden bg-black px-6 pt-16 text-white">
+      {content.imagePath && (
+        <Image
+          src={getImageUrl(content.imagePath)}
+          alt="Hero background"
+          fill
+          className="object-cover opacity-40"
+          priority
+        />
+      )}
+
+      {content.bgText && (
+        <span className="pointer-events-none absolute inset-y-0 right-0 select-none text-[20vw] font-black uppercase leading-none tracking-tighter text-white/[0.03]">
+          {content.bgText}
         </span>
-      </div>
+      )}
 
-      <div className="relative z-10 mx-auto max-w-5xl text-center">
-        <p className="mb-6 inline-block border border-white/20 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/60">
-          New Season Drop
-        </p>
-        <h1 className="text-[clamp(3rem,10vw,8rem)] font-black uppercase leading-none tracking-tighter">
-          Wear Your
-          <br />
-          <span className="text-white/40">Story.</span>
+      <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
+        {content.badge && (
+          <p className="mb-8 inline-block border border-white/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
+            {content.badge}
+          </p>
+        )}
+
+        <h1 className="text-[clamp(3.5rem,10vw,9rem)] font-black uppercase leading-none tracking-tighter">
+          {main}
+          {accent && (
+            <>
+              <br />
+              <span className="text-white/30">{accent}</span>
+            </>
+          )}
         </h1>
-        <p className="mx-auto mt-8 max-w-md text-base text-white/50">
-          Premium streetwear crafted for those who move different. Limited drops. No restocks.
-        </p>
-        <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 bg-white px-8 py-3.5 text-sm font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-90"
-          >
-            Shop Now <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/collections"
-            className="inline-flex items-center gap-2 border border-white/30 px-8 py-3.5 text-sm font-bold uppercase tracking-widest text-white transition-colors hover:border-white"
-          >
-            Explore Collections
-          </Link>
-        </div>
+
+        {content.subheading && (
+          <p className="mx-auto mt-8 max-w-lg text-base leading-relaxed text-white/50">
+            {content.subheading}
+          </p>
+        )}
+
+        {(content.ctaPrimaryText || content.ctaSecondaryText) && (
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+            {content.ctaPrimaryText && (
+              <Link
+                href={content.ctaPrimaryUrl}
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-8 py-4 text-xs font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-80"
+              >
+                {content.ctaPrimaryText}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+            {content.ctaSecondaryText && (
+              <Link
+                href={content.ctaSecondaryUrl}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-white hover:text-white"
+              >
+                {content.ctaSecondaryText}
+              </Link>
+            )}
+          </div>
+        )}
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="h-8 w-px bg-white/20" />
-      </div>
     </section>
   );
 }

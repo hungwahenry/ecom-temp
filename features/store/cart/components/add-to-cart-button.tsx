@@ -28,7 +28,7 @@ export function AddToCartButton({ productId }: Props) {
     <button
       onClick={handleClick}
       disabled={state === "loading"}
-      className="flex w-full items-center justify-center gap-3 bg-black py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:disabled:bg-zinc-700 dark:disabled:text-zinc-400"
+      className="flex w-full items-center justify-center gap-3 rounded-lg bg-black py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:disabled:bg-zinc-700 dark:disabled:text-zinc-400"
     >
       {state === "loading" && <Loader2 className="h-4 w-4 animate-spin" />}
       {state === "added"   && <Check className="h-4 w-4" />}

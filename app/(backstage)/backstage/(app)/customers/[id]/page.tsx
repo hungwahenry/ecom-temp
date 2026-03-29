@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getCustomerById } from "@/features/customers/service";
+import { getSettings } from "@/features/settings/service";
+import { formatDateInTimezone } from "@/lib/format";
 
 const orderStatusVariant: Record<string, "default" | "secondary" | "outline" | "destructive"> = {
   pending:    "secondary",
@@ -18,11 +20,15 @@ const orderStatusVariant: Record<string, "default" | "secondary" | "outline" | "
 
 export default async function CustomerDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const result = await getCustomerById(id);
+  const [result, tzResult] = await Promise.all([
+    getCustomerById(id),
+    getSettings(["store_timezone"]),
+  ]);
 
   if (!result.success) notFound();
 
-  const c = result.data;
+  const c  = result.data;
+  const tz = tzResult.success ? (tzResult.data.store_timezone ?? "UTC") : "UTC";
   const displayName = [c.first_name, c.last_name].filter(Boolean).join(" ") || c.email;
 
   return (
@@ -73,7 +79,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold">
-              {new Date(c.created_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+              {formatDateInTimezone(c.created_at, tz)}
             </p>
           </CardContent>
         </Card>
@@ -168,7 +174,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
                     <div className="flex flex-col gap-0.5">
                       <span className="font-mono text-sm font-medium">{order.order_number}</span>
                       <span className="text-muted-foreground text-xs">
-                        {new Date(order.created_at).toLocaleDateString()}
+                        {formatDateInTimezone(order.created_at, tz)}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">

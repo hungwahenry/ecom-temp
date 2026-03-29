@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getPaymentSettings } from "@/features/settings/service";
+import { getPaymentSettings, getShippingSettings } from "@/features/settings/service";
 import type { Cart } from "@/features/store/cart/types";
 import type { ShippingAddress } from "./types";
 
@@ -38,10 +38,24 @@ export async function createPaymentIntent(
     return { success: false, error: `The following items are out of stock: ${names}. Please update your cart.` };
   }
 
-  const amountCents = cart.items.reduce(
+  // Fetch shipping settings to compute shipping + tax
+  const shippingResult = await getShippingSettings();
+  const shippingCfg = shippingResult.success ? shippingResult.data : { shipping_flat_rate: 0, shipping_free_threshold: null, tax_rate: 0 };
+
+  const subtotalCents = cart.items.reduce(
     (sum, item) => sum + toCents(Number(item.product.price), item.quantity),
     0,
   );
+  if (subtotalCents === 0) return { success: false, error: "Your cart is empty." };
+
+  const subtotalDollars = subtotalCents / 100;
+  const freeThreshold   = shippingCfg.shipping_free_threshold;
+  const shippingDollars = freeThreshold !== null && subtotalDollars >= freeThreshold
+    ? 0
+    : shippingCfg.shipping_flat_rate;
+  const taxDollars      = Math.round(subtotalDollars * (shippingCfg.tax_rate / 100) * 100) / 100;
+  const totalDollars    = subtotalDollars + shippingDollars + taxDollars;
+  const amountCents     = Math.round(totalDollars * 100);
 
   if (amountCents === 0) return { success: false, error: "Your cart is empty." };
 
@@ -85,12 +99,16 @@ export async function createOrder(
 
   if (existing) return { success: true, orderId: existing.id, orderNumber: existing.order_number };
 
-  // Use the same toCents logic so DB totals always match what Stripe charged.
-  const subtotalCents = cart.items.reduce(
-    (sum, item) => sum + toCents(Number(item.product.price), item.quantity),
-    0,
-  );
-  const subtotal = subtotalCents / 100;
+  // Use the same shipping/tax logic as createPaymentIntent so DB totals match Stripe.
+  const shippingResult = await getShippingSettings();
+  const shippingCfg = shippingResult.success ? shippingResult.data : { shipping_flat_rate: 0, shipping_free_threshold: null, tax_rate: 0 };
+
+  const subtotalCents   = cart.items.reduce((sum, item) => sum + toCents(Number(item.product.price), item.quantity), 0);
+  const subtotal        = subtotalCents / 100;
+  const freeThreshold   = shippingCfg.shipping_free_threshold;
+  const shippingTotal   = freeThreshold !== null && subtotal >= freeThreshold ? 0 : shippingCfg.shipping_flat_rate;
+  const taxTotal        = Math.round(subtotal * (shippingCfg.tax_rate / 100) * 100) / 100;
+  const total           = subtotal + shippingTotal + taxTotal;
 
   const orderNumber = generateOrderNumber();
 
@@ -112,9 +130,9 @@ export async function createOrder(
       shipping_country:         shipping.country,
       shipping_phone:           shipping.phone || null,
       subtotal,
-      shipping_total: 0,
-      tax_total:      0,
-      total:          subtotal,
+      shipping_total: shippingTotal,
+      tax_total:      taxTotal,
+      total,
     })
     .select("id, order_number")
     .single();

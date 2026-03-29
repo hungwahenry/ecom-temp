@@ -1,25 +1,32 @@
-const BRANDS = ["NIKE", "ADIDAS", "SUPREME", "PALACE", "CARHARTT", "STÜSSY", "KITH", "OFF-WHITE"];
+import type { HomeBrandsContent } from "@/features/settings/types";
 
-export function HomeBrands() {
+export function HomeBrands({ content }: { content: HomeBrandsContent }) {
+  if (content.brands.length === 0) return null;
+
   return (
-    <section className="bg-black py-20 text-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <section className="bg-black py-24 text-white">
+      <div className="mx-auto max-w-7xl px-6">
+
         <div className="mb-12 text-center">
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/40">
-            Partnerships & Collabs
-          </p>
-          <h2 className="text-3xl font-black uppercase tracking-tight">Our Brands</h2>
+          {content.label && (
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">
+              {content.label}
+            </p>
+          )}
+          <h2 className="text-3xl font-black uppercase tracking-tight">{content.heading}</h2>
         </div>
-        <div className="grid grid-cols-2 gap-px border border-white/10 sm:grid-cols-4">
-          {BRANDS.map((brand) => (
+
+        <div className="grid grid-cols-2 sm:grid-cols-4">
+          {content.brands.map((brand) => (
             <div
               key={brand}
-              className="flex items-center justify-center border border-white/10 py-8 text-sm font-black uppercase tracking-[0.25em] text-white/30 transition-colors hover:text-white/60"
+              className="flex items-center justify-center border border-white/[0.07] py-10 text-sm font-black uppercase tracking-[0.2em] text-white/20 transition-colors duration-300 hover:text-white/50"
             >
               {brand}
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );

@@ -2,13 +2,39 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CreditCard } from "lucide-react";
+import {
+  CreditCard,
+  Globe,
+  Home,
+  Palette,
+  Search,
+  Share2,
+  Store,
+  Truck,
+} from "lucide-react";
 
 const navSections = [
   {
-    label: "Integrations",
+    label: "Store",
     items: [
-      { title: "Payments", href: "/backstage/settings/payments", icon: CreditCard },
+      { title: "General",  href: "/backstage/settings/general",  icon: Store   },
+      { title: "Branding", href: "/backstage/settings/branding", icon: Palette },
+      { title: "Theme",    href: "/backstage/settings/theme",    icon: Globe   },
+    ],
+  },
+  {
+    label: "Content",
+    items: [
+      { title: "Homepage", href: "/backstage/settings/homepage", icon: Home    },
+      { title: "SEO",      href: "/backstage/settings/seo",      icon: Search  },
+      { title: "Social",   href: "/backstage/settings/social",   icon: Share2  },
+    ],
+  },
+  {
+    label: "Operations",
+    items: [
+      { title: "Shipping",  href: "/backstage/settings/shipping",  icon: Truck      },
+      { title: "Payments",  href: "/backstage/settings/payments",  icon: CreditCard },
     ],
   },
 ];

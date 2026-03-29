@@ -4,6 +4,8 @@ import { ArrowLeft } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getOrderById } from "@/features/orders/service";
+import { getSettings } from "@/features/settings/service";
+import { formatInTimezone } from "@/lib/format";
 import { OrderStatusUpdater } from "@/features/orders/components/order-status-updater";
 import { PaymentStatusBadge } from "@/features/orders/components/order-badges";
 
@@ -13,10 +15,14 @@ export default async function OrderDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const result = await getOrderById(id);
+  const [result, tzResult] = await Promise.all([
+    getOrderById(id),
+    getSettings(["store_timezone"]),
+  ]);
 
   if (!result.success) notFound();
-  const o = result.data;
+  const o  = result.data;
+  const tz = tzResult.success ? (tzResult.data.store_timezone ?? "UTC") : "UTC";
 
   const customerName = [o.customer?.first_name, o.customer?.last_name].filter(Boolean).join(" ") || "—";
 
@@ -39,7 +45,7 @@ export default async function OrderDetailPage({
           <OrderStatusUpdater orderId={o.id} current={o.status} />
         </div>
         <p className="text-muted-foreground text-sm">
-          Placed {new Date(o.created_at).toLocaleString()}
+          Placed {formatInTimezone(o.created_at, tz)}
         </p>
       </div>
 
