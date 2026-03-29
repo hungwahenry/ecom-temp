@@ -1,10 +1,10 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import type { PaymentSettings, SettingKey, SettingsMap } from "./types";
 
 export async function getSettings(
   keys: SettingKey[],
 ): Promise<{ success: true; data: SettingsMap } | { success: false; error: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("settings")
@@ -23,7 +23,7 @@ export async function getSettings(
 export async function upsertSettings(
   entries: { key: SettingKey; value: string | null }[],
 ): Promise<{ success: boolean; error?: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { error } = await supabase
     .from("settings")

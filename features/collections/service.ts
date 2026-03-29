@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   Collection,
   CollectionInsert,
@@ -8,7 +8,7 @@ import type {
 } from "./types";
 
 export async function getCollections(): Promise<CollectionsResult> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("collections")
@@ -21,7 +21,7 @@ export async function getCollections(): Promise<CollectionsResult> {
 }
 
 export async function getCollectionBySlug(slug: string): Promise<CollectionResult> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("collections")
@@ -34,7 +34,7 @@ export async function getCollectionBySlug(slug: string): Promise<CollectionResul
 }
 
 export async function getCollectionById(id: string): Promise<CollectionResult> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("collections")
@@ -47,7 +47,7 @@ export async function getCollectionById(id: string): Promise<CollectionResult> {
 }
 
 export async function createCollection(input: CollectionInsert): Promise<CollectionResult> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("collections")
@@ -63,7 +63,7 @@ export async function updateCollection(
   id: string,
   input: CollectionUpdate,
 ): Promise<CollectionResult> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("collections")
@@ -77,7 +77,7 @@ export async function updateCollection(
 }
 
 export async function deleteCollection(id: string): Promise<{ success: boolean; error?: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { error } = await supabase.from("collections").delete().eq("id", id);
 
@@ -89,7 +89,7 @@ export async function uploadCollectionImage(
   collectionId: string,
   file: File,
 ): Promise<{ success: true; path: string } | { success: false; error: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const ext = file.name.split(".").pop();
   const path = `collections/${collectionId}/cover.${ext}`;
@@ -104,6 +104,6 @@ export async function uploadCollectionImage(
 }
 
 export async function deleteCollectionImage(path: string): Promise<void> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   await supabase.storage.from("images").remove([path]);
 }

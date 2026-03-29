@@ -1,11 +1,11 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import type { Cart } from "./types";
 
 export async function getOrCreateCart(
   userId?: string,
   sessionId?: string,
 ): Promise<string> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   if (userId) {
     const { data: existing } = await supabase
@@ -43,7 +43,7 @@ export async function getOrCreateCart(
 }
 
 export async function getCartWithItems(cartId: string): Promise<Cart | null> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data } = await supabase
     .from("carts")
@@ -65,7 +65,7 @@ export async function getCartWithItems(cartId: string): Promise<Cart | null> {
 }
 
 export async function getCartItemCount(cartId: string): Promise<number> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { count } = await supabase
     .from("cart_items")
     .select("*", { count: "exact", head: true })
@@ -78,7 +78,7 @@ export async function addToCart(
   productId: string,
   quantity = 1,
 ): Promise<{ success: boolean; error?: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data: existing } = await supabase
     .from("cart_items")
@@ -107,7 +107,7 @@ export async function updateCartItemQuantity(
   cartItemId: string,
   quantity: number,
 ): Promise<{ success: boolean; error?: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   if (quantity <= 0) {
     const { error } = await supabase.from("cart_items").delete().eq("id", cartItemId);
@@ -124,14 +124,14 @@ export async function updateCartItemQuantity(
 }
 
 export async function removeFromCart(cartItemId: string): Promise<{ success: boolean; error?: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { error } = await supabase.from("cart_items").delete().eq("id", cartItemId);
   if (error) return { success: false, error: error.message };
   return { success: true };
 }
 
 export async function mergeCart(sessionId: string, userId: string): Promise<void> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data: anonCart } = await supabase
     .from("carts")

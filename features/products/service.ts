@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   Product,
   ProductFull,
@@ -13,7 +13,7 @@ import type {
 // ── Products ──────────────────────────────────────────────────────────────────
 
 export async function getProducts(): Promise<ProductsResult> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("products")
@@ -25,7 +25,7 @@ export async function getProducts(): Promise<ProductsResult> {
 }
 
 export async function getProductById(id: string): Promise<ProductFullResult> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("products")
@@ -38,7 +38,7 @@ export async function getProductById(id: string): Promise<ProductFullResult> {
 }
 
 export async function createProduct(input: ProductInsert): Promise<ProductResult> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("products")
@@ -51,7 +51,7 @@ export async function createProduct(input: ProductInsert): Promise<ProductResult
 }
 
 export async function updateProduct(id: string, input: ProductUpdate): Promise<ProductResult> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("products")
@@ -65,7 +65,7 @@ export async function updateProduct(id: string, input: ProductUpdate): Promise<P
 }
 
 export async function deleteProduct(id: string): Promise<{ success: boolean; error?: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { error } = await supabase.from("products").delete().eq("id", id);
   if (error) return { success: false, error: error.message };
   return { success: true };
@@ -79,7 +79,7 @@ export async function addProductImage(
   position: number,
   alt?: string,
 ): Promise<{ success: boolean; data?: ProductImage; error?: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase
     .from("product_images")
@@ -95,7 +95,7 @@ export async function deleteProductImage(
   imageId: string,
   path: string,
 ): Promise<{ success: boolean; error?: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { error } = await supabase.from("product_images").delete().eq("id", imageId);
   if (error) return { success: false, error: error.message };
@@ -107,7 +107,7 @@ export async function deleteProductImage(
 export async function reorderProductImages(
   images: { id: string; position: number }[],
 ): Promise<{ success: boolean; error?: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   for (const img of images) {
     const { error } = await supabase
@@ -125,7 +125,7 @@ export async function uploadProductImage(
   file: File,
   position: number,
 ): Promise<{ success: true; path: string } | { success: false; error: string }> {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const ext = file.name.split(".").pop();
   const path = `products/${productId}/${position}_${Date.now()}.${ext}`;
