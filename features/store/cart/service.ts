@@ -1,5 +1,30 @@
+import { cookies } from "next/headers";
+import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Cart } from "./types";
+
+/**
+ * Resolves the current cart for either an authenticated user or an anonymous
+ * session. Pass this result directly to pages and server actions.
+ */
+export async function getCartForRequest(): Promise<Cart | null> {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    const cookieStore = await cookies();
+    const sessionCartId = cookieStore.get("cart_id")?.value;
+
+    if (!user && !sessionCartId) return null;
+
+    const cartId = user
+      ? await getOrCreateCart(user.id)
+      : await getOrCreateCart(undefined, sessionCartId);
+
+    return getCartWithItems(cartId);
+  } catch {
+    return null;
+  }
+}
 
 export async function getOrCreateCart(
   userId?: string,

@@ -11,8 +11,9 @@ const CART_COOKIE = "cart_id";
 export async function loginAction(
   formData: FormData,
 ): Promise<{ success: boolean; error?: string }> {
-  const email    = formData.get("email") as string;
-  const password = formData.get("password") as string;
+  const email      = formData.get("email") as string;
+  const password   = formData.get("password") as string;
+  const redirectTo = (formData.get("redirect_to") as string | null)?.trim() || "/account";
 
   if (!email || !password) return { success: false, error: "Email and password are required." };
 
@@ -37,7 +38,7 @@ export async function loginAction(
     cookieStore.delete(CART_COOKIE);
   }
 
-  redirect("/account");
+  redirect(redirectTo);
 }
 
 export async function registerAction(

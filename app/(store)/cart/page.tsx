@@ -1,33 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { cookies } from "next/headers";
 import { ArrowRight, ShoppingBag } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
-import { getCartWithItems, getOrCreateCart } from "@/features/store/cart/service";
+import { getCartForRequest } from "@/features/store/cart/service";
 import { getImageUrl } from "@/features/products/utils";
 import { CartItemControls } from "@/features/store/cart/components/cart-item-controls";
 
-async function getCart() {
-  try {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    const cookieStore = await cookies();
-    const sessionCartId = cookieStore.get("cart_id")?.value;
-
-    if (!user && !sessionCartId) return null;
-
-    const cartId = user
-      ? await getOrCreateCart(user.id)
-      : await getOrCreateCart(undefined, sessionCartId);
-
-    return getCartWithItems(cartId);
-  } catch {
-    return null;
-  }
-}
-
 export default async function CartPage() {
-  const cart = await getCart();
+  const cart = await getCartForRequest();
   const items = cart?.items ?? [];
 
   if (items.length === 0) {

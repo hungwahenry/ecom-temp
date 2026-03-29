@@ -3,14 +3,14 @@ import { getProfile } from "@/features/store/customer/profile/service";
 import { LoginForm } from "@/features/store/customer/auth/components/login-form";
 
 interface Props {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; redirect?: string }>;
 }
 
 export default async function AccountLoginPage({ searchParams }: Props) {
   const profile = await getProfile();
   if (profile) redirect("/account");
 
-  const { error } = await searchParams;
+  const { error, redirect: redirectTo } = await searchParams;
 
   return (
     <div className="mx-auto max-w-sm px-4 py-20">
@@ -23,7 +23,7 @@ export default async function AccountLoginPage({ searchParams }: Props) {
           That reset link has expired or is invalid. Request a new one below.
         </div>
       )}
-      <LoginForm />
+      <LoginForm redirectTo={redirectTo} />
     </div>
   );
 }
