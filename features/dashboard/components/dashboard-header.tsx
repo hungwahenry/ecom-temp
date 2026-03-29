@@ -22,6 +22,9 @@ const routes: RouteConfig[] = [
   { match: (p) => p === "/backstage/customers",                          label: "Customers" },
   { match: (p) => /^\/backstage\/customers\/[^/]+$/.test(p),            label: "Customer Details" },
   { match: (p) => p === "/backstage/analytics",                          label: "Analytics" },
+  { match: (p) => p === "/backstage/pages",                              label: "Pages" },
+  { match: (p) => p === "/backstage/pages/new",                          label: "New Page" },
+  { match: (p) => /^\/backstage\/pages\/[^/]+\/edit$/.test(p),          label: "Edit Page" },
   { match: (p) => p.startsWith("/backstage/settings"),                   label: "Settings" },
 ];
 

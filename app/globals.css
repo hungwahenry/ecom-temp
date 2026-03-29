@@ -137,6 +137,71 @@
    Each class overrides --font-sans on <html>. The corresponding
    font variable (--font-inter, --font-geist, …) is injected by
    next/font via the variable class in the root layout.          */
+/* ── Tiptap editor content styles ───────────────────────────── */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  height: 0;
+}
+.tiptap h1, .tiptap h2, .tiptap h3 { font-weight: 700; margin: 1rem 0 0.5rem; }
+.tiptap h1 { font-size: 1.5rem; }
+.tiptap h2 { font-size: 1.25rem; }
+.tiptap h3 { font-size: 1.125rem; }
+.tiptap p  { margin-bottom: 0.5rem; }
+.tiptap ul, .tiptap ol { padding-left: 1.5rem; margin-bottom: 0.5rem; }
+.tiptap ul { list-style-type: disc; }
+.tiptap ol { list-style-type: decimal; }
+.tiptap blockquote { border-left: 3px solid var(--border); padding-left: 1rem; font-style: italic; margin: 0.75rem 0; }
+.tiptap code { background: var(--muted); padding: 0.15em 0.4em; border-radius: 3px; font-size: 0.85em; }
+.tiptap pre  { background: var(--muted); padding: 0.75rem 1rem; border-radius: var(--radius); margin-bottom: 0.5rem; overflow-x: auto; }
+.tiptap pre code { background: none; padding: 0; }
+.tiptap hr  { border-color: var(--border); margin: 1rem 0; }
+.tiptap a   { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Custom page content styles ─────────────────────────────── */
+.page-content h1, .page-content h2, .page-content h3,
+.page-content h4, .page-content h5, .page-content h6 {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.page-content h1 { font-size: 2.25rem; }
+.page-content h2 { font-size: 1.5rem; }
+.page-content h3 { font-size: 1.25rem; }
+.page-content p  { margin-bottom: 1rem; line-height: 1.75; }
+.page-content ul, .page-content ol { margin-bottom: 1rem; padding-left: 1.5rem; }
+.page-content ul { list-style-type: disc; }
+.page-content ol { list-style-type: decimal; }
+.page-content li { margin-bottom: 0.25rem; line-height: 1.75; }
+.page-content a  { text-decoration: underline; text-underline-offset: 3px; }
+.page-content a:hover { opacity: 0.7; }
+.page-content strong { font-weight: 700; color: var(--foreground); }
+.page-content hr { border-color: var(--border); margin: 2rem 0; }
+.page-content blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+  font-style: italic;
+  margin: 1.5rem 0;
+}
+.page-content pre {
+  background: var(--muted);
+  padding: 1rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+.page-content code {
+  background: var(--muted);
+  padding: 0.15em 0.4em;
+  border-radius: calc(var(--radius) * 0.5);
+  font-size: 0.875em;
+}
+
 .theme-font-inter    { --font-sans: var(--font-inter);    }
 .theme-font-geist    { --font-sans: var(--font-geist);    }
 .theme-font-manrope  { --font-sans: var(--font-manrope);  }

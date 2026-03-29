@@ -38,7 +38,7 @@ export function HomeCTA({ content }: { content: HomeCtaContent }) {
             placeholder="your@email.com"
             className="w-full rounded-lg border border-white/20 bg-transparent px-6 py-3.5 text-sm text-white placeholder:text-white/25 focus:border-white/50 focus:outline-none sm:w-72"
           />
-          <button className="w-full rounded-lg bg-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-80 sm:w-auto">
+          <button className="w-full rounded-lg bg-primary px-8 py-3.5 text-xs font-bold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-80 sm:w-auto">
             {content.buttonText || "Notify Me"}
           </button>
         </div>

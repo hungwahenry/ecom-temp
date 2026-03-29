@@ -10,6 +10,7 @@ import {
   BarChart3,
   Settings,
   Layers,
+  FileText,
 } from "lucide-react";
 import {
   Sidebar,
@@ -52,6 +53,12 @@ const navGroups = [
     label: "Insights",
     items: [
       { title: "Analytics", href: "/backstage/analytics", icon: BarChart3 },
+    ],
+  },
+  {
+    label: "Content",
+    items: [
+      { title: "Pages", href: "/backstage/pages", icon: FileText },
     ],
   },
   {

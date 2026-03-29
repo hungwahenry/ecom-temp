@@ -5,7 +5,7 @@ export default async function ProductsPage() {
   const products = await getPublicProducts();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-7xl px-6 py-12">
       <div className="mb-10">
         <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-zinc-400 dark:text-zinc-500">Browse</p>
         <h1 className="text-3xl font-black uppercase tracking-tight">All Products</h1>

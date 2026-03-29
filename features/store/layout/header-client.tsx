@@ -10,7 +10,7 @@ import { getImageUrl } from "@/features/products/utils";
 const NAV = [
   { href: "/products",    label: "Shop"        },
   { href: "/collections", label: "Collections" },
-  { href: "/about",       label: "About"       },
+  { href: "/pages/about", label: "About"       },
 ];
 
 type Props = {

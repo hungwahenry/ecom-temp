@@ -18,7 +18,7 @@ export default async function ProductPage({ params }: Props) {
   const isOutOfStock = product.track_inventory && product.quantity === 0 && !product.allow_overselling;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-7xl px-6 py-12">
       <Link
         href="/products"
         className="mb-8 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-widest text-zinc-400 hover:text-black dark:text-zinc-500 dark:hover:text-white"

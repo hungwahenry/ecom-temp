@@ -28,7 +28,7 @@ export default async function CartPage() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-7xl px-6 py-12">
       <h1 className="mb-10 text-3xl font-black uppercase tracking-tight">Your Cart</h1>
 
       <div className="grid gap-10 lg:grid-cols-3">
@@ -99,7 +99,7 @@ export default async function CartPage() {
 
           <Link
             href="/checkout"
-            className="flex w-full items-center justify-center gap-2 bg-black py-4 text-sm font-bold uppercase tracking-widest text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-4 text-sm font-bold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-90"
           >
             Checkout <ArrowRight className="h-4 w-4" />
           </Link>

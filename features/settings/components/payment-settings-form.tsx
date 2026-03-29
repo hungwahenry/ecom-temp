@@ -55,12 +55,23 @@ export function PaymentSettingsForm({ settings }: Props) {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setIsPending(true);
 
     const formData = new FormData(e.currentTarget);
     formData.set("stripe_enabled", String(enabled));
     formData.set("stripe_mode", mode);
 
+    if (enabled) {
+      const pub     = (formData.get("stripe_publishable_key") as string).trim();
+      const secret  = (formData.get("stripe_secret_key") as string).trim();
+      const webhook = (formData.get("stripe_webhook_secret") as string).trim();
+
+      if (!pub || !secret || !webhook) {
+        toast.error("All three API keys are required when payments are enabled.");
+        return;
+      }
+    }
+
+    setIsPending(true);
     const result = await savePaymentSettingsAction(formData);
 
     if (!result.success) {

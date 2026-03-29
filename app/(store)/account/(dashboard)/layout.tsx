@@ -10,7 +10,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
   const displayName = [profile.first_name, profile.last_name].filter(Boolean).join(" ") || profile.email;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-6 py-12">
       {/* Header */}
       <div className="mb-6">
         <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">My Account</p>

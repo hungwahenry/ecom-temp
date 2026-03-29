@@ -2,11 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { getSettings } from "@/features/settings/service";
 import { getImageUrl } from "@/features/products/utils";
+import { getPages } from "@/features/pages/service";
 
 const NAV = {
   Shop:    [{ label: "All Products", href: "/products" }, { label: "Collections", href: "/collections" }, { label: "New Arrivals", href: "/products?sort=new" }],
   Account: [{ label: "My Account", href: "/account" }, { label: "Orders", href: "/account/orders" }, { label: "Addresses", href: "/account/addresses" }],
-  Help:    [{ label: "FAQ", href: "/faq" }, { label: "Shipping", href: "/shipping" }, { label: "Returns", href: "/returns" }, { label: "Contact", href: "/contact" }],
 };
 
 const SOCIAL_LABELS: Record<string, string> = {
@@ -38,15 +38,21 @@ function SocialIcon({ platform }: { platform: string }) {
 }
 
 export async function StoreFooter() {
-  const result = await getSettings([
-    "store_name", "store_tagline", "store_description",
-    "store_email", "store_phone", "store_address",
-    "brand_logo_path",
-    "social_instagram", "social_facebook", "social_twitter",
-    "social_tiktok", "social_youtube", "social_pinterest",
+  const [result, pagesResult] = await Promise.all([
+    getSettings([
+      "store_name", "store_tagline", "store_description",
+      "store_email", "store_phone", "store_address",
+      "brand_logo_path",
+      "social_instagram", "social_facebook", "social_twitter",
+      "social_tiktok", "social_youtube", "social_pinterest",
+    ]),
+    getPages(),
   ]);
 
   const s = result.success ? result.data : {};
+  const pages = pagesResult.success
+    ? pagesResult.data.filter((p) => p.status === "published")
+    : [];
 
   const storeName   = s.store_name        ?? "My Store";
   const tagline     = s.store_tagline     ?? "";
@@ -129,6 +135,24 @@ export async function StoreFooter() {
             </div>
           ))}
 
+          {/* Dynamic pages column */}
+          {pages.length > 0 && (
+            <div>
+              <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                Info
+              </h3>
+              <ul className="flex flex-col gap-3">
+                {pages.map((page) => (
+                  <li key={page.id}>
+                    <Link href={`/pages/${page.slug}`} className="text-sm text-zinc-400 transition-colors hover:text-white">
+                      {page.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Contact */}
           {hasContact && (
             <div>
@@ -164,15 +188,8 @@ export async function StoreFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-zinc-900 pt-8 text-xs text-zinc-600 sm:flex-row">
+        <div className="mt-16 border-t border-zinc-900 pt-8 text-xs text-zinc-600">
           <p>© {new Date().getFullYear()} {storeName}. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            {["Privacy", "Terms", "Cookies"].map((item) => (
-              <Link key={item} href={`/${item.toLowerCase()}`} className="transition-colors hover:text-zinc-300">
-                {item}
-              </Link>
-            ))}
-          </div>
         </div>
 
       </div>

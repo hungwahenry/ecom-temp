@@ -55,7 +55,7 @@ export function HomeHero({ content }: { content: HomeHeroContent }) {
             {content.ctaPrimaryText && (
               <Link
                 href={content.ctaPrimaryUrl}
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-8 py-4 text-xs font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-8 py-4 text-xs font-bold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-80"
               >
                 {content.ctaPrimaryText}
                 <ArrowRight className="h-3.5 w-3.5" />
